@@ -1,3 +1,86 @@
+# devcontainer-hello / Todo CLI
+
+Minimal, practical todo CLI written in Node.js. Provides a tiny command-line interface to add, list, mark done, and remove todos. Todos are stored on disk (by default in `~/.todo-cli.json`) with an option to keep a project-local file.
+
+Repository
+- GitHub: https://github.com/haytac/devcontainer-hello
+
+Features
+- Add, list, complete and remove todos
+- Store todos in `~/.todo-cli.json` (default) or a project-local file with `--file` / `-f`
+- Interactive confirmations for destructive commands (`rm`, `clear`) with `--yes` / `-y` to skip
+- Colorized, human-friendly output
+- Small, tested codebase with Mocha unit tests and CI workflow
+
+Quick install
+
+Clone and install dependencies:
+
+```bash
+git clone https://github.com/haytac/devcontainer-hello.git
+cd devcontainer-hello
+npm install
+```
+
+Install from GitHub directly (npm):
+
+```bash
+npm install haytac/devcontainer-hello
+```
+
+Make the CLI available globally (development):
+
+```bash
+npm link
+todo add "Read book"
+todo list
+```
+
+Usage
+
+```bash
+# Add a todo
+todo add "Buy milk"
+
+# List todos
+todo list
+
+# Mark item 1 done
+todo done 1
+
+# Remove item 2 (you'll be asked to confirm)
+todo rm 2
+
+# Use a project-local file instead of your home file
+todo --file ./todos.json add "Local task"
+todo -f ./todos.json list
+
+# Skip confirmation prompts (useful for scripts/CI)
+todo -f ./todos.json -y clear
+```
+
+Options
+
+- `--file <path>` or `-f <path>` — store todos in the given file (relative paths are resolved from the current working directory).
+- `--yes` or `-y` — skip confirmation prompts for `rm` and `clear`.
+
+Testing & CI
+
+Run tests locally:
+
+```bash
+npm test
+```
+
+This project includes a GitHub Actions workflow (`.github/workflows/nodejs.yml`) that runs the test suite on push and pull requests.
+
+Contributing
+
+Contributions, bug reports, and pull requests are welcome. For small changes, open a PR against the `master` branch.
+
+License
+
+MIT
 # Hello Dev Container
 
 This repository contains a simple Node.js "Hello World" app and a VS Code Dev Container configuration.
