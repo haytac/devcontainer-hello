@@ -1,0 +1,22 @@
+{
+  "name": "hello-devcontainer",
+  "version": "1.0.0",
+  "description": "Simple Hello World Node.js app for Dev Container",
+  "main": "index.js",
+  "bin": {
+    "todo": "./index.js"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "todo": "node index.js",
+    "test": "mocha --recursive --timeout 5000"
+  },
+  "dependencies": {
+    "kleur": "^4.1.4"
+  },
+  "devDependencies": {
+    "mocha": "^10.0.0"
+  },
+  "author": "",
+  "license": "MIT"
+}
