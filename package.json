@@ -2,20 +2,27 @@
   "name": "hello-devcontainer",
   "version": "1.0.0",
   "description": "Simple Hello World Node.js app for Dev Container",
-  "main": "index.js",
+  "main": "dist/index.js",
   "bin": {
-    "todo": "./index.js"
+    "todo": "./dist/index.js"
   },
   "scripts": {
-    "start": "node index.js",
-    "todo": "node index.js",
-    "test": "mocha --recursive --timeout 5000"
+    "start": "node dist/index.js",
+    "build": "tsc",
+    "prepublishOnly": "npm run build",
+    "test": "mocha --require ts-node/register --recursive --timeout 5000 test/**/*.test.ts",
+    "todo": "node dist/index.js"
   },
   "dependencies": {
     "kleur": "^4.1.4"
   },
   "devDependencies": {
-    "mocha": "^10.0.0"
+    "@types/assert": "^1.5.11",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^24.10.1",
+    "mocha": "^10.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
   },
   "author": "",
   "license": "MIT"

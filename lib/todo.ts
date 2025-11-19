@@ -1,13 +1,19 @@
-const fs = require('fs');
-const path = require('path');
-const os = require('os');
+import * as fs from 'fs';
+import * as path from 'path';
+import * as os from 'os';
 
-function resolveDataFile(file) {
+interface Todo {
+  text: string;
+  done: boolean;
+  createdAt: string;
+}
+
+function resolveDataFile(file?: string): string {
   if (file) return path.isAbsolute(file) ? file : path.join(process.cwd(), file);
   return path.join(os.homedir(), '.todo-cli.json');
 }
 
-function loadTodos(file) {
+function loadTodos(file?: string): Todo[] {
   const DATA_FILE = resolveDataFile(file);
   try {
     const raw = fs.readFileSync(DATA_FILE, 'utf8');
@@ -17,7 +23,7 @@ function loadTodos(file) {
   }
 }
 
-function saveTodos(todos, file) {
+function saveTodos(todos: Todo[], file?: string): void {
   const DATA_FILE = resolveDataFile(file);
   try {
     const dir = path.dirname(DATA_FILE);
@@ -26,7 +32,7 @@ function saveTodos(todos, file) {
   fs.writeFileSync(DATA_FILE, JSON.stringify(todos, null, 2), { mode: 0o600 });
 }
 
-function addTodo(text, file) {
+function addTodo(text: string, file?: string): { added: string } {
   if (!text) throw new Error('No todo text provided');
   const todos = loadTodos(file);
   todos.push({ text, done: false, createdAt: new Date().toISOString() });
@@ -34,12 +40,12 @@ function addTodo(text, file) {
   return { added: text };
 }
 
-function listTodos(file) {
+function listTodos(file?: string): { id: number; text: string; done: boolean }[] {
   const todos = loadTodos(file);
   return todos.map((t, i) => ({ id: i + 1, text: t.text, done: !!t.done }));
 }
 
-function markDone(idx, file) {
+function markDone(idx: string, file?: string): Todo {
   const todos = loadTodos(file);
   const i = Number(idx) - 1;
   if (!todos[i]) throw new Error('Invalid todo id');
@@ -48,7 +54,7 @@ function markDone(idx, file) {
   return todos[i];
 }
 
-function removeTodo(idx, file) {
+function removeTodo(idx: string, file?: string): Todo {
   const todos = loadTodos(file);
   const i = Number(idx) - 1;
   if (!todos[i]) throw new Error('Invalid todo id');
@@ -57,12 +63,12 @@ function removeTodo(idx, file) {
   return removed;
 }
 
-function clearTodos(file) {
+function clearTodos(file?: string): true {
   saveTodos([], file);
   return true;
 }
 
-module.exports = {
+export = {
   resolveDataFile,
   loadTodos,
   saveTodos,

@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-const readline = require('readline');
-const todo = require('./lib/todo');
-const kleur = require('kleur');
+import * as readline from 'readline';
+import todo = require('./lib/todo');
+import kleur from 'kleur';
 
-function printList(file) {
+function printList(file?: string): void {
   const items = todo.listTodos(file);
   if (!items.length) return console.log(kleur.dim('No todos. Add one with `todo add "Buy milk"`.'));
   items.forEach(t => {
@@ -14,7 +14,7 @@ function printList(file) {
   });
 }
 
-function help() {
+function help(): void {
   console.log('Usage:');
   console.log('  todo add "task"    Add a new todo');
   console.log('  todo list            List todos');
@@ -25,10 +25,10 @@ function help() {
 }
 
 // Simple arg/option parser: supports `--file <path>` or `--file=<path>` or `-f <path>` and `--yes`/`-y`
-const argv = process.argv.slice(2);
-let cmd;
-let args = [];
-let fileOpt = null;
+const argv: string[] = process.argv.slice(2);
+let cmd: string | undefined;
+let args: string[] = [];
+let fileOpt: string | null = null;
 let assumeYes = false;
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i];
@@ -42,47 +42,47 @@ for (let i = 0; i < argv.length; i++) {
   args.push(a);
 }
 
-async function confirm(prompt) {
+async function confirm(prompt: string): Promise<boolean> {
   if (assumeYes) return true;
   return new Promise(resolve => {
     const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
-    rl.question(prompt + ' (y/N) ', ans => { rl.close(); resolve(/^y(es)?$/i.test(ans)); });
+    rl.question(prompt + ' (y/N) ', ans => { rl.close(); resolve(/^y(es)?$/i.test(ans || '')); });
   });
 }
 
-async function main() {
+async function main(): Promise<void> {
   switch ((cmd || '').toLowerCase()) {
     case 'add':
       try {
-        todo.addTodo(args.join(' ').trim().replace(/^\"|\"$/g, ''), fileOpt);
+        todo.addTodo(args.join(' ').trim().replace(/^\"|\"$/g, ''), fileOpt || undefined);
         console.log(kleur.green('Added:'), kleur.bold(args.join(' ').trim()));
-      } catch (e) { console.error(kleur.red(e.message)); }
+      } catch (e: any) { console.error(kleur.red(e.message)); }
       break;
     case 'list':
-      printList(fileOpt);
+      printList(fileOpt || undefined);
       break;
     case 'done':
       try {
-        const item = todo.markDone(args[0], fileOpt);
+        const item = todo.markDone(args[0], fileOpt || undefined);
         console.log(kleur.green('Marked done:'), kleur.bold(item.text));
-      } catch (e) { console.error(kleur.red(e.message)); }
+      } catch (e: any) { console.error(kleur.red(e.message)); }
       break;
     case 'rm':
     case 'remove':
       try {
         if (await confirm('Remove todo ' + args[0] + '?')) {
-          const removed = todo.removeTodo(args[0], fileOpt);
+          const removed = todo.removeTodo(args[0], fileOpt || undefined);
           console.log(kleur.magenta('Removed:'), removed.text);
         } else console.log(kleur.dim('Aborted.'));
-      } catch (e) { console.error(e.message); }
+      } catch (e: any) { console.error(e.message); }
       break;
     case 'clear':
       try {
         if (await confirm('Clear ALL todos?')) {
-          todo.clearTodos(fileOpt);
+          todo.clearTodos(fileOpt || undefined);
           console.log(kleur.red('All todos cleared.'));
         } else console.log(kleur.dim('Aborted.'));
-      } catch (e) { console.error(e.message); }
+      } catch (e: any) { console.error(e.message); }
       break;
     case 'help':
     case undefined:
@@ -96,5 +96,6 @@ async function main() {
 
 if (require.main === module) main();
 
-module.exports = todo;
+export = todo;
+
 
